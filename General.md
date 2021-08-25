@@ -1,5 +1,3 @@
-# General
-
 ## Supported Systems
 
 FlyleafLib supports .NET 5 and .NET Framework 4.7.2 and only Windows (7+) as it uses Direct3D 11 for rendering and video acceleration.<br/>
