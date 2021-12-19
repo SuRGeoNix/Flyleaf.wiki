@@ -40,11 +40,62 @@ Switching between inputs or streams does not require to Pause the Player. It can
 
 If you switching video streams it is recommended to use the defaultAudio=true to allow it to follow the new VideoStream in case of network streams to avoid additional bandwidth (AudioStream might enables also another VideoStream and you get the bandwidth of 2 videos)
 
-If you Open multiple streams during initial Open (e.g. for Audio/Video/Subtitles streams) at once, disable the resync to avoid multiple seeks and set the it only at the last one.
+If you Open multiple streams during initial Open (e.g. for Audio/Video/Subtitles streams) at once, disable the resync to avoid multiple seeks and set it only at the last one.
 
 ## Open vs OpenAsync
 
 Open will block when OpenAsync won't. Events will be fired in any case but when you call blocking Open you can get the open results (args) directly. Useful when you want to run a complex open workflow as above to do all the steps in a single thread. From the other hand, OpenAsync calls with defaults have the advantage of thread-safe and fast aborts embedded functionality.
+
+# Mouse & Key Bindings
+
+## Playback
+
+| <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
+| :-------------:               |:-------------:|
+| Open                          | O or Mouse Drag & Drop |
+| Copy / Paste Url              | Ctrl + C / Ctrl + V |
+| Toggle Play / Pause           | P or Space |
+| Seek Backward / Forward       | Left / Right Arrows |
+| Slow / Fast / Reset Speed     | - / + / Ctrl + 0|
+| Toggle Reverse Playback       | Ctrl + Backspace |
+| Toggle / Exit Fullscreen      | Double Click or F / Escape |
+
+
+## Audio
+
+| <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
+| :-------------:               |:-------------:|
+| Toggle On / Off               | Ctrl + A |
+| Decrease / Increase Delay     | [ / ] |
+| Decrease / Increase Delay 2   | Ctrl + [ / ] |
+| Mute / Unmute                 | M |
+| Volump Up / Down              | Up / Down Arrows |
+
+
+## Subtitles
+
+| <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
+| :-------------:               |:-------------:|
+| Toggle On / Off               | Ctrl + S |
+| Decrease / Increase Delay     | ; / ' |
+| Decrease / Increase Delay 2   | Ctrl + ; / ' |
+| Font Size                     | Ctrl + Left / Right Arrows |
+| Height Location               | Ctrl + Up / Down Arrows |
+
+
+
+## Video
+
+| <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
+| :-------------:               |:-------------:|
+| Toggle On / Off               | Ctrl + D |
+| Toggle Video Acceleration     | Ctrl + H |
+| Toggle Recording              | Ctrl + R |
+| Take Snapshot                 | Ctrl + T |
+| Prev / Next Frame             | < / > |
+| Pan Movement                  | Ctrl + Mouse Drag |
+| Pan Zoom In / Out             | Ctrl + + / Ctrl + - </br> or <br> Ctrl + Mouse Wheel |
+| Pan Reset (Location/Zoom)     | Ctrl + 0|
 
 # Audio / Subtitles Delay
 
