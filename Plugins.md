@@ -28,7 +28,7 @@ Currently developed plugins that you can place under "Plugins" directory:-
 
 # Development
 
-Plugins should be placed under "Plugins" directory. Each plugin should inherit FlyleafLib.Plugins.PluginBase and should be placed under "Plugins/&lt;PluginName&gt;" directory (dlls and other required files if any). Can implement any of the available plugin interfaces (check PluginBase.cs and Plugins) based on what it is going to do.
+Plugins should be placed under "Plugins" directory. Each plugin should inherit FlyleafLib.Plugins.PluginBase and -if not already within the same assembly- should be placed under "Plugins/&lt;PluginName&gt;" directory (dlls and other required files if any). Can implement any of the available plugin interfaces (check PluginBase.cs and Plugins) based on what it is going to do.
 
 A commonly used plugin example would be to change the default video stream suggester (ISuggestVideoStream) to one of your own:-
 
