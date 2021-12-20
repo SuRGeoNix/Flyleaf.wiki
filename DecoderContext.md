@@ -1,4 +1,4 @@
-<div style="text-align:center"><img src="Images/DecoderContext.png" /></div>
+![alt text](Images/DecoderContext.png)
 
 The purpose of DecoderContext is to support plugins and include all the required demuxers, decoders, remuxers and handle the low level configuration and synchronization of them.
 All the higher level media contexts (such as Player, Downloader, Extractor) should be based on this and only use direct instances of remuxers, demuxers and decoders only if really required.
@@ -10,9 +10,13 @@ It exposes the following main classes:-
 * `Audio Demuxer` When main demuxer is in use (e.g. for video) it is required to use an external demuxer to handle the audio
 * `Subtitles Demuxer` When the main demuxer is in use it is required to use an external demuxer to handle the subtitles
 
+<br/>
+
 * `Video Stream` The currently main enabled video stream from the video demuxer 
 * `Audio Stream` The currently main enabled audio stream from the audio or video demuxer
 * `Subtitles Stream` The currently main enabled subtitles stream from the subtitles or video demuxer
+
+<br/>
 
 * `Video Decoder` Decodes packets of a video stream from the video demuxer 
 * `Audio Decoder` Decodes packets of an audio stream from the audio or video demuxer
