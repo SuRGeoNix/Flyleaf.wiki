@@ -91,6 +91,7 @@ Open will block when OpenAsync won't. Events will be fired in any case but when 
 | Toggle On / Off               | Ctrl + D |
 | Toggle Video Acceleration     | Ctrl + H |
 | Toggle Recording              | Ctrl + R |
+| Toggle Fill / Keep Ratio      | R |
 | Take Snapshot                 | Ctrl + T |
 | Prev / Next Frame             | < / > |
 | Pan Movement                  | Ctrl + Mouse Drag |
