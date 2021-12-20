@@ -1,4 +1,5 @@
 Plugins can be used to extend the embedded functionality and support more formats that ffmpeg does not already.
+To achieve best performance you should avoid including plugins that you are not going to use.
 
 Some basic plugin ideas are: -
 
