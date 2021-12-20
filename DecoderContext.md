@@ -1,4 +1,5 @@
 ![alt text](Images/DecoderContext.png)
+
 The purpose of DecoderContext is to support plugins and include all the required demuxers, decoders, remuxers and handle the low level configuration and synchronization of them.
 All the higher level media contexts (such as Player, Downloader, Extractor) should be based on this and only use direct instances of remuxers, demuxers and decoders only if really required.
 Use default enableDecoding if you are planning to use decoders and want the demuxers to split the packages to audio, video and subtitles.
