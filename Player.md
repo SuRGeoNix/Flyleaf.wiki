@@ -56,8 +56,11 @@ Open will block when OpenAsync won't. Events will be fired in any case but when 
 | Copy / Paste Url              | Ctrl + C / Ctrl + V |
 | Toggle Play / Pause           | P or Space |
 | Seek Backward / Forward       | Left / Right Arrows |
-| Slow / Fast / Reset Speed     | - / + / Ctrl + 0|
-| Toggle Reverse Playback       | Ctrl + Backspace |
+| Seek Backward 2 / Forward 2   | Ctrl + Left / Right Arrows |
+| Slow / Fast / Reset Speed     | - / + / 0|
+| Flush Cache / Buffer          | Ctrl + X |
+| Toggle Seek Accurate          | Ctrl + S |
+| Toggle Reverse Playback       | Backspace |
 | Toggle / Exit Fullscreen      | Double Click or F / Escape |
 
 
@@ -65,7 +68,7 @@ Open will block when OpenAsync won't. Events will be fired in any case but when 
 
 | <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
 | :-------------:               |:-------------:|
-| Toggle On / Off               | Ctrl + A |
+| Toggle On / Off               | Shift + A |
 | Decrease / Increase Delay     | [ / ] |
 | Decrease / Increase Delay 2   | Ctrl + [ / ] |
 | Mute / Unmute                 | M |
@@ -76,11 +79,11 @@ Open will block when OpenAsync won't. Events will be fired in any case but when 
 
 | <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
 | :-------------:               |:-------------:|
-| Toggle On / Off               | Ctrl + S |
+| Toggle On / Off               | Shift + S |
 | Decrease / Increase Delay     | ; / ' |
 | Decrease / Increase Delay 2   | Ctrl + ; / ' |
-| Font Size                     | Ctrl + Left / Right Arrows |
-| Height Location               | Ctrl + Up / Down Arrows |
+| Font Size (WPF Control)                    | Alt + Left / Right Arrows |
+| Height Location  (WPF Control)             | Alt + Up / Down Arrows |
 
 
 
@@ -88,15 +91,16 @@ Open will block when OpenAsync won't. Events will be fired in any case but when 
 
 | <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
 | :-------------:               |:-------------:|
-| Toggle On / Off               | Ctrl + D |
+| Toggle On / Off               | Shift + V |
+| Toggle Seek Accurate          | Ctrl + S |
 | Toggle Video Acceleration     | Ctrl + H |
 | Toggle Recording              | Ctrl + R |
 | Toggle Fill / Keep Ratio      | R |
 | Take Snapshot                 | Ctrl + T |
-| Prev / Next Frame             | < / > |
+| Prev / Next Frame             | Shift + Left / Right Arrows |
 | Pan Movement                  | Ctrl + Mouse Drag |
 | Pan Zoom In / Out             | Ctrl + + / Ctrl + - </br> or <br> Ctrl + Mouse Wheel |
-| Pan Reset (Location/Zoom)     | Ctrl + 0|
+| Pan Reset (Location/Zoom)     | 0 |
 
 # Audio / Subtitles Delay
 
