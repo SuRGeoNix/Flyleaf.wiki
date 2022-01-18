@@ -1,6 +1,6 @@
-Visual Studio (2019+ recommended) and .NET 5 recommended instead of .NET Framework 4. To use the FlyleafLib solution [.NET 5 SDK](https://dotnet.microsoft.com/download/dotnet/5.0) is required.
+Visual Studio (2019+ recommended) and .NET 5/6 recommended instead of .NET Framework 4. To use the FlyleafLib solution [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0) is required.
 
-If you are going to use .NET 5, make sure that your target framework is **net5.0-windows** (change your .csproj file if required)
+If you are going to use .NET 5/6, make sure that your target framework is **net5.0-windows** (change your .csproj file if required)
 
 ```
 <TargetFramework>net5.0-windows</TargetFramework>
@@ -11,10 +11,6 @@ If you are going to use .NET 5, make sure that your target framework is **net5.0
 For the solution make sure that the NuGet dependencies / packages have been restored successfully. (**Right click on the solution -> Restore NuGet Packages** if required)
 
 **Right click -> Set as Start up Project** either WinForms or WPF Samples.
-For WPF edit App.xaml and change the StartupUri to the Sample that you want to run.
-For WinForms change the Program.cs and uncomment the sample.
-
-(Get rid of BitSwarmLib's NullReference exceptions by adding an exclude rule for the module)
 
 ## Creating your own Project (FlyleafLib Package)
 
@@ -22,7 +18,27 @@ You will need to already have FFmpeg **shared .dll** libraries (it is highly rec
 
 Make sure that your application's target platform matches with the ffmpeg libraries (x64 is recommended).
 
-Register FFmpeg libraries with **Master.RegisterFFmpeg**(*ffmpeg_path*)
+Register FFmpeg libraries during the Engine's initialization, eg:-
+
+```csharp
+Engine.Start(new EngineConfig()
+{
+	UIRefresh           = true,  // Required for Activity,BufferedDuration,Stats in combination with Config.Player.Stats = true
+	UIRefreshInterval   = 250;   // How often to update the UI
+	UICurTimePerSecond  = false, // Whether to update CurTime only when it's second changed or by UIRefreshInterval
+	HighPerformaceTimers= false, // Forces TimeBeginPeriod(1) always active
+
+	//LogOutput         = ":debug",
+	//LogOutput         = ":console",
+	LogOutput           = "C:\\logs\\file.log",
+	
+	LogLevel            = LogLevel.Debug,
+	FFmpegLogLevel      = FFmpegLogLevel.Warning,
+	
+	PluginsPath         = "C:\\SomePath\\Plugins",
+	FFmpegPath          = "C:\\SomePath\\FFmpeg",
+});
+```
 
 If you are going to use it as AudioOnly player, Downloader/Remuxer or for exporting frames you should be ready to go (rendering control is not required).
 
@@ -52,10 +68,3 @@ The following to add the VideoView ContentControl and bind to it your FlyleafLib
 ```
 
 **NOTE:** Before you use any Player's main actions (e.g. Open/Play/Seek) you will need to ensure that the Control's handle has been created.
-
-
-### Rendering Control Disposal
-
-For WinForms you need to manual dispose the Player with Player.Dispose(). Currently it doesn't dispose the Control but it shouldn't be required. No need to invoke UI thread.
-
-For WPF if you are closing the VideoView ContentControl's window it should be disposed by itself. If that causes any issues you can set Master.PreventAutoDispose=true and dispose it manually with Player.Dispose(). If you are disposing manually you will need to do it from a UI thread as it will dispose the UI windows and controls as well. Currently, VideoView cannot be re-used or transfer Players/Controls with other VideoView.

@@ -2,7 +2,9 @@
 
 ## Workflow
 
-Preparing the Player. You select the purpose / usage of the Player with Config.Player.Usage (AVS/Audio/VideoLowLatency) you choose the Min/Max Buffer Duration with Config.Player.MinBufferDuration and Config.Demuxer.BufferDuration. For more options available check [Config.cs](https://github.com/SuRGeoNix/Flyleaf/blob/master/FlyleafLib/Config.cs), [FFmpeg Formats](https://ffmpeg.org/ffmpeg-formats.html) and [FFmpeg Protocols](https://ffmpeg.org/ffmpeg-protocols.html)
+Preparing the Player. You select the purpose / usage of the Player with Config.Player.Usage (AVS/Audio/VideoLowLatency) you choose the Min/Max Buffer Duration with Config.Player.MinBufferDuration and Config.Demuxer.BufferDuration.
+
+For more options available check [Config.cs](https://github.com/SuRGeoNix/Flyleaf/blob/master/FlyleafLib/Config.cs), [FFmpeg Formats](https://ffmpeg.org/ffmpeg-formats.html) and [FFmpeg Protocols](https://ffmpeg.org/ffmpeg-protocols.html)
 
 1. You call Player.Open() or Player.OpenAsync() and provide a **Url** (string) or a **Custom IO Stream** (System.IO.Stream)
 2. **Plugins** will process your input and they will provide you their own **AudioInputs / VideoInputs / SubtitlesInputs**
@@ -55,6 +57,7 @@ Open will block when OpenAsync won't. Events will be fired in any case but when 
 | Open                          | O or Mouse Drag & Drop |
 | Copy / Paste Url              | Ctrl + C / Ctrl + V |
 | Toggle Play / Pause           | P or Space |
+| Stop                          | Ctrl + Q |
 | Seek Backward / Forward       | Left / Right Arrows |
 | Seek Backward 2 / Forward 2   | Ctrl + Left / Right Arrows |
 | Slow / Fast / Reset Speed     | - / + / 0|
@@ -62,7 +65,6 @@ Open will block when OpenAsync won't. Events will be fired in any case but when 
 | Toggle Seek Accurate          | Ctrl + S |
 | Toggle Reverse Playback       | Backspace |
 | Toggle / Exit Fullscreen      | Double Click or F / Escape |
-
 
 ## Audio
 
@@ -74,7 +76,6 @@ Open will block when OpenAsync won't. Events will be fired in any case but when 
 | Mute / Unmute                 | M |
 | Volump Up / Down              | Up / Down Arrows |
 
-
 ## Subtitles
 
 | <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
@@ -84,8 +85,6 @@ Open will block when OpenAsync won't. Events will be fired in any case but when 
 | Decrease / Increase Delay 2   | Ctrl + ; / ' |
 | Font Size (WPF Control)                    | Alt + Left / Right Arrows |
 | Height Location  (WPF Control)             | Alt + Up / Down Arrows |
-
-
 
 ## Video
 
@@ -101,21 +100,3 @@ Open will block when OpenAsync won't. Events will be fired in any case but when 
 | Pan Movement                  | Ctrl + Mouse Drag |
 | Pan Zoom In / Out             | Ctrl + + / Ctrl + - </br> or <br> Ctrl + Mouse Wheel |
 | Pan Reset (Location/Zoom)     | 0 |
-
-# Audio / Subtitles Delay
-
-# Enable / Disable Streams
-
-# Seek
-
-# Pause / Play
-
-# Stop / Dispose
-
-# Playback Speed
-
-# Record
-
-# Take Snapshot
-
-# Zoom
