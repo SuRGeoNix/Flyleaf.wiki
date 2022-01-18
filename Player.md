@@ -83,15 +83,14 @@ Open will block when OpenAsync won't. Events will be fired in any case but when 
 | Toggle On / Off               | Shift + S |
 | Decrease / Increase Delay     | ; / ' |
 | Decrease / Increase Delay 2   | Ctrl + ; / ' |
-| Font Size (WPF Control)                    | Alt + Left / Right Arrows |
-| Height Location  (WPF Control)             | Alt + Up / Down Arrows |
+| Font Size (WPF Control)       | Alt + Left / Right Arrows |
+| Height Location  (WPF Control)| Alt + Up / Down Arrows |
 
 ## Video
 
 | <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
 | :-------------:               |:-------------:|
 | Toggle On / Off               | Shift + V |
-| Toggle Seek Accurate          | Ctrl + S |
 | Toggle Video Acceleration     | Ctrl + H |
 | Toggle Recording              | Ctrl + R |
 | Toggle Fill / Keep Ratio      | R |
