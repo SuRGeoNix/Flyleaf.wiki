@@ -7,15 +7,15 @@ Some basic plugin ideas are: -
 
 * `Suggest` the best input/stream from currently available (e.g. audio/subtitles based on languages or video based on screen resolution)
 
-* `Scrape` information (e.g. movie title, ratings).
+* `Scrape` information (e.g. movie title, ratings)
 
 FlyleafLib embeds the following basic plugins:-
 
-* `OpenVideo` Extracts audio/video input basic information and provides it as is to the demuxer. It keeps recent/history.
+* `OpenDefault` Handles playlist files and any url or custom IO stream that cannot be handled from other plugins.It extracts basic information (scrape) such as Title, FileSize, Season/Episode, Duration.
 
-* `OpenSubtitles` Extracts subtitles input basic information and provides it as is to the demuxer. It keeps recent/history of the current session's input. Performs local search to automatically identify subtitles related to the video input.
+* `OpenSubtitles` Handles subtitles files (such as .srt). It searches locally for an already existing subtitles of the currently playing video
 
-* `StreamSuggester` Suggests video stream based on Config.Video.MaxVerticalResolution. Suggests audio based on Config.Audio.Languages and video's stream program. Suggests subtitles based on the first match with Config.Subtitles.Languages by priorioty.
+* `StreamSuggester` Suggests video stream based on Config.Video.MaxVerticalResolution. Suggests audio based on Config.Audio.Languages and video's stream program. Suggests subtitles based on Config.Subtitles.Languages, rating and if it is already downloaded
 
 Currently developed plugins that you can place under "Plugins" directory:-
 
@@ -23,7 +23,7 @@ Currently developed plugins that you can place under "Plugins" directory:-
 
 * `YoutubeDL` Handles HTTP(s) URLs (non m3u8 playlists) and parses them to an external .exe youtube-dl (or any other fork of it, currently uses yt-dlp) to extract all the ffmpeg supported audio and video inputs. Suggests video based on Config.Video.MaxVerticalResolution and tries to avoid vp9 codec and dash protocol. Suggests audio (if video does not already have) based on audio inputs without video to save bandwidth.
 
-* `OpenSubtitlesOrg` Performs online search to opensubtitles.org to automatically identify and download subtitles related to the video input. Suggests subtitles based on the first match with Config.Subtitles.Languages by priorioty, match by movie hash and rating.
+* `OpenSubtitlesOrg` Performs online search to opensubtitles.org to automatically identify and download subtitles related to the video input.
 
 * `SubtitlesConverter` As ffmpeg requires a utf-8 encoding of the input subtitles it will use an advanced detection method of the current encoding and will convert them to utf-8 if required.
 
@@ -47,7 +47,7 @@ public class CustomVideoStreamSuggester : PluginBase, ISuggestVideoStream
 {
 	public new int Priority { get; set; } = 1; // Not required but could be set if you use multiple plugins of the same type
 
-	public VideoStream SuggestVideo(List<VideoStream> streams)
+	public VideoStream SuggestVideo(ObservableCollection<VideoStream> streams)
 	{
 		return streams.OrderByDescending(stream => stream.Height).ThenByDescending(stream => stream.FPS).FirstOrDefault();
 	}

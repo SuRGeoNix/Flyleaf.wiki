@@ -15,8 +15,9 @@ For the solution make sure that the NuGet dependencies / packages have been rest
 ## Creating your own Project (FlyleafLib Package)
 
 You will need to already have FFmpeg **shared .dll** libraries (it is highly recommended to use repository's as they are (avformat-58.dll) patched and compiled (x64) with [FFmpeg-Builds docker](https://github.com/BtbN/FFmpeg-Builds) for a critical [HLS issue](https://patchwork.ffmpeg.org/project/ffmpeg/list/?series=1018)).
+Latest patched compiled libraries (including ffmpeg 4 and ffmpeg 5) can be found [here](https://github.com/SuRGeoNix/Flyleaf/releases/tag/v3.5.2)
 
-Make sure that your application's target platform matches with the ffmpeg libraries (x64 is recommended).
+Make sure that your application's target platform matches with the ffmpeg libraries (x64 is recommended). If you plan to use ffmpeg 5 you will need to use FFmpeg.AutoGen v5 (update from library's version v4)
 
 Register FFmpeg libraries during the Engine's initialization, eg:-
 
@@ -37,6 +38,7 @@ Engine.Start(new EngineConfig()
 	
 	PluginsPath         = "C:\\SomePath\\Plugins",
 	FFmpegPath          = "C:\\SomePath\\FFmpeg",
+	FFmpegDevices       = false, // Prevents loading avdevice/avfilter dll files. Enable it only if you plan to use dshow/gdigrab etc.
 });
 ```
 
@@ -66,5 +68,3 @@ The following to add the VideoView ContentControl and bind to it your FlyleafLib
     <!-- <Foregound window contents / design here/> -->
 </fl:VideoView>
 ```
-
-**NOTE:** Before you use any Player's main actions (e.g. Open/Play/Seek) you will need to ensure that the Control's handle has been created.
