@@ -1,4 +1,4 @@
-# Open
+# Open / OpenAsync
 
 ## Workflow
 
@@ -45,55 +45,6 @@ If you Open multiple streams during initial Open (e.g. for Audio/Video/Subtitles
 
 Open will block when OpenAsync won't. Events will be fired in any case but when you call blocking Open you can get the open results (args) directly. Useful when you want to run a complex open workflow as above to do all the steps in a single thread. From the other hand, OpenAsync calls with defaults have the advantage of thread-safe and fast aborts embedded functionality.
 
-# Mouse & Key Bindings
+## OpenFromClipboard
 
-## Playback
-
-| <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
-| :-------------:               |:-------------:|
-| Open                          | O or Mouse Drag & Drop |
-| Copy / Paste Url              | Ctrl + C / Ctrl + V |
-| Copy Playlist Item Url        | Shift + C |
-| Toggle Play / Pause           | P or Space |
-| Stop                          | Ctrl + Q |
-| Seek Backward / Forward       | Left / Right Arrows |
-| Seek Backward 2 / Forward 2   | Ctrl + Left / Right Arrows |
-| Slow / Fast / Reset Speed     | - / + / 0|
-| Flush Cache / Buffer          | Ctrl + X |
-| Toggle Seek Accurate          | Ctrl + S |
-| Toggle Reverse Playback       | Backspace |
-| Toggle / Exit Fullscreen      | Double Click or F / Escape |
-
-## Audio
-
-| <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
-| :-------------:               |:-------------:|
-| Toggle On / Off               | Shift + A |
-| Decrease / Increase Delay     | [ / ] |
-| Decrease / Increase Delay 2   | Ctrl + [ / ] |
-| Mute / Unmute                 | M |
-| Volump Up / Down              | Up / Down Arrows |
-
-## Subtitles
-
-| <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
-| :-------------:               |:-------------:|
-| Toggle On / Off               | Shift + S |
-| Decrease / Increase Delay     | ; / ' |
-| Decrease / Increase Delay 2   | Ctrl + ; / ' |
-| Font Size (WPF Control)       | Alt + Left / Right Arrows |
-| Height Location  (WPF Control)| Alt + Up / Down Arrows |
-
-## Video
-
-| <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
-| :-------------:               |:-------------:|
-| Toggle On / Off               | Shift + V |
-| Toggle Video Acceleration     | Ctrl + H |
-| Toggle Recording              | Ctrl + R |
-| Toggle Fill / Keep Ratio      | R |
-| Take Snapshot                 | Ctrl + T |
-| Prev / Next Frame             | Shift + Left / Right Arrows |
-| Pan Movement                  | Ctrl + Mouse Drag |
-| Pan Zoom In / Out             | Ctrl + + / Ctrl + - </br> or <br> Ctrl + Mouse Wheel |
-| Pan Reset (Location/Zoom)     | 0 |
+## OpenFromFileDialog

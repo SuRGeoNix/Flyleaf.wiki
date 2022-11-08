@@ -20,7 +20,7 @@ For .NET 5+ you will need to ensure that your projects is targeting windows desk
 <TargetFramework>net6.0-windows</TargetFramework>
 ```
 
-Video Acceleration, Decoding & Rendering is based on Direct3D 11 through [Vortice](https://github.com/amerkoleci/Vortice.Windows) bindings and even if it supports older Direct3D features, it might no properly work on old systems. For Windows 7, you might require to install the [KB36805](https://www.microsoft.com/en-us/download/details.aspx?id=36805) windows update and ensure you have the latest GPU drivers as well.
+Video Acceleration, Decoding & Rendering is based on Direct3D 11 through [Vortice](https://github.com/amerkoleci/Vortice.Windows) bindings and even if it supports older Direct3D features, it might not properly work on old systems. For Windows 7, you might require to install the [KB36805](https://www.microsoft.com/en-us/download/details.aspx?id=36805) windows update and ensure you have the latest GPU drivers as well.
 
 Flyleaf is based on [FFmpeg](http://ffmpeg.org) media framework for demuxing and decoding through [FFmpeg.AutoGen](https://github.com/Ruslan-B/FFmpeg.AutoGen) **v4** bindings so you will need to make sure that you properly link FFmpeg's shared libraries through the Flyleaf's Engine configuration.
 
