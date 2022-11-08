@@ -4,11 +4,13 @@
 ### BufferedDuration
 ### CanPlay
 ### Chapters
+### Config
 ### CurTime
 ### Duration
 ### IsLive
 ### IsPlaying
 ### IsRecording
+### LastError
 ### PanXOffset
 ### PanYOffset
 ### Playlist
@@ -18,6 +20,15 @@
 ### Status
 ### Volume
 ### Zoom
+
+## Properties (More)
+### Activity
+### Tag
+### XDemuxer
+### XDecoder
+### renderer
+### WFHost
+### WPFHost
 
 ## Methods
 ### CopyToClipboard
@@ -46,7 +57,7 @@
 
 ### Todo
 
-# Audio
+# Player.Audio
 
 ## Properties
 ### BitRate
@@ -76,7 +87,7 @@
 ### VolumeUp
 ### VolumeDown
 
-# Video
+# Player.Video
 
 ## Properties
 ### AspectRatio
@@ -101,7 +112,7 @@
 ### ToggleKeepRatio
 ### ToggleVideoAcceleration
 
-# Subtitles
+# Player.Subtitles
 
 ## Properties
 ### Codec
