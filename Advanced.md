@@ -1,3 +1,31 @@
+# Decoder Context
+
+![alt text](Images/DecoderContext.png)
+
+The purpose of DecoderContext is to support plugins and include all the required demuxers, decoders, remuxers and handle the low level configuration and synchronization of them.
+All the higher level media contexts (such as Player, Downloader, Extractor) should be based on this and only use direct instances of remuxers, demuxers and decoders only if really required.
+Use default enableDecoding if you are planning to use decoders and want the demuxers to split the packages to audio, video and subtitles.
+
+It exposes the following main classes:-
+
+* `Video Demuxer` Main demuxer which can demux all media (audio, video, subtitles)
+* `Audio Demuxer` When main demuxer is in use (e.g. for video) it is required to use an external demuxer to handle the audio
+* `Subtitles Demuxer` When the main demuxer is in use it is required to use an external demuxer to handle the subtitles
+
+<br/>
+
+* `Video Stream` The currently main enabled video stream from the video demuxer 
+* `Audio Stream` The currently main enabled audio stream from the audio or video demuxer
+* `Subtitles Stream` The currently main enabled subtitles stream from the subtitles or video demuxer
+
+<br/>
+
+* `Video Decoder` Decodes packets of a video stream from the video demuxer 
+* `Audio Decoder` Decodes packets of an audio stream from the audio or video demuxer
+* `Subtitles Decoder` Decodes packets of an subtitles stream from the subtitles or video demuxer
+
+# Plugins
+
 Plugins can be used to extend the embedded functionality and support more formats that ffmpeg does not already.
 To achieve best performance you should avoid including plugins that you are not going to use.
 
@@ -27,7 +55,7 @@ Currently developed plugins that you can place under "Plugins" directory:-
 
 * `SubtitlesConverter` As ffmpeg requires a utf-8 encoding of the input subtitles it will use an advanced detection method of the current encoding and will convert them to utf-8 if required.
 
-# Development
+## Plugins Development
 
 Plugins should be placed under "Plugins" directory. Each plugin should inherit FlyleafLib.Plugins.PluginBase and -if not already within the same assembly- should be placed under "Plugins/&lt;PluginName&gt;" directory (dlls and other required files if any). Can implement any of the available plugin interfaces (check PluginBase.cs and Plugins) based on what it is going to do.
 
