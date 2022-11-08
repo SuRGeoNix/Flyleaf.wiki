@@ -1,0 +1,10 @@
+## BufferingStarted
+## BufferingCompleted
+
+## OpenCompleted
+## OpenPlaylistItemCompleted
+## OpenSessionCompleted
+## Open{X}StreamCompleted
+## OpenExternal{X}StreamCompleted
+
+## PlaybackStopped
