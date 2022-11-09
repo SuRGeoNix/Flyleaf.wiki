@@ -24,30 +24,32 @@ All the features can be assigned on surface, overlay or both windows. In additio
 
 <i>NOTE: FlyeafHost is included in the main FlyleafLib package and no additional packages are required.</i>
 
-WPF
+[WPF](https://github.com/SuRGeoNix/Flyleaf/blob/master/FlyleafLib/Controls/WPF/FlyleafHost.cs)
 ---
 
 For all the below examples you will need to add this namespace to your xaml:-
 * *xmlns:fl="clr-namespace:FlyleafLib.Controls.WPF;assembly=FlyleafLib"*
+
+<sub>For more examples check WpfFlyleafHost project under Tests in the solution.</sub>
 
 1) **Hosted with direct Content**
 
 ```xml
 <fl:FlyleafHost Width="200" Height="120" Player="{Binding Player}">
 
-	<fl:FlyleafHost.DetachedContent>
-	
-		<!-- Detached Content Here -->
-		<Viewbox>
-			<TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed"/>
-		</Viewbox>
-		
-	</fl:FlyleafHost.DetachedContent>
-	
-	<!-- Overlay Content Here -->
-	<Viewbox>
-		<TextBlock Text="Hello Flyleaf Overlay!" Foreground="DarkRed"/>
-	</Viewbox>
+    <fl:FlyleafHost.DetachedContent>
+    
+        <!-- Detached Content Here -->
+        <Viewbox>
+            <TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed"/>
+        </Viewbox>
+        
+    </fl:FlyleafHost.DetachedContent>
+    
+    <!-- Overlay Content Here -->
+    <Viewbox>
+        <TextBlock Text="Hello Flyleaf Overlay!" Foreground="DarkRed"/>
+    </Viewbox>
 
 </fl:FlyleafHost>
 ```
@@ -56,41 +58,41 @@ For all the below examples you will need to add this namespace to your xaml:-
 
 ```xml
 <Grid>
-	<Grid.Resources>
-		<ResourceDictionary>
-			<Style TargetType="{x:Type fl:FlyleafHost}" BasedOn="{StaticResource {x:Type fl:FlyleafHost}}">
-				<Setter Property="Width" Value="200"/>
-				<Setter Property="Height" Value="120"/>
-				<Setter Property="AttachedDragMove" Value="Surface"/>
-				<Setter Property="Template">
-					<Setter.Value>
-						<ControlTemplate TargetType="{x:Type fl:FlyleafHost}">
-							<Grid>
-								
-								<!-- Detached Content Here -->
-								<Viewbox>
-									<TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed"/>
-								</Viewbox>
-								
-								<Grid x:Name="PART_OverlayContent">
-									<!--Required Grid Here-->
-									<Grid>
-										<!-- Overlay Content Here -->
-										<Viewbox>
-											<TextBlock Text="Hello Flyleaf Overlay!" Foreground="DarkRed"/>
-										</Viewbox>
-									</Grid>
-								</Grid>
-								
-							</Grid>
-						</ControlTemplate>
-					</Setter.Value>
-				</Setter>
-			</Style>
-		</ResourceDictionary>
-	</Grid.Resources>
+    <Grid.Resources>
+        <ResourceDictionary>
+            <Style TargetType="{x:Type fl:FlyleafHost}" BasedOn="{StaticResource {x:Type fl:FlyleafHost}}">
+                <Setter Property="Width" Value="200"/>
+                <Setter Property="Height" Value="120"/>
+                <Setter Property="AttachedDragMove" Value="Surface"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type fl:FlyleafHost}">
+                            <Grid>
+                                
+                                <!-- Detached Content Here -->
+                                <Viewbox>
+                                    <TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed"/>
+                                </Viewbox>
+                                
+                                <Grid x:Name="PART_OverlayContent">
+                                    <!--Required Grid Here-->
+                                    <Grid>
+                                        <!-- Overlay Content Here -->
+                                        <Viewbox>
+                                            <TextBlock Text="Hello Flyleaf Overlay!" Foreground="DarkRed"/>
+                                        </Viewbox>
+                                    </Grid>
+                                </Grid>
+                                
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Grid.Resources>
 
-	<fl:FlyleafHost Player="{Binding Player}"/>
+    <fl:FlyleafHost Player="{Binding Player}"/>
 </Grid>
 ```
 
@@ -98,40 +100,40 @@ For all the below examples you will need to add this namespace to your xaml:-
 
 ```xml
 <Grid>
-	<Grid.Resources>
-		<ResourceDictionary>
-			<Style TargetType="{x:Type fl:FlyleafHost}" BasedOn="{StaticResource {x:Type fl:FlyleafHost}}" x:Shared="False">
-				<Setter Property="Width" Value="200"/>
-				<Setter Property="Height" Value="120"/>
-				<Setter Property="AttachedDragMove" Value="Surface"/>
-				
-				<Setter Property="Content">
-					<Setter.Value>
-						<Grid>
-							<!-- Overlay Content Here -->
-							<Viewbox>
-								<TextBlock Text="Hello Flyleaf Overlay!" Foreground="DarkRed"/>
-							</Viewbox>
-						</Grid>
-					</Setter.Value>
-				</Setter>
-				
-				<!--Must be after Content-->
-				<Setter Property="DetachedContent">
-					<Setter.Value>
-						<Grid>
-							<!-- Detached Content Here -->
-							<Viewbox>
-								<TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed"/>
-							</Viewbox>
-						</Grid>
-					</Setter.Value>
-				</Setter>
-			</Style>
-		</ResourceDictionary>
-	</Grid.Resources>
+    <Grid.Resources>
+        <ResourceDictionary>
+            <Style TargetType="{x:Type fl:FlyleafHost}" BasedOn="{StaticResource {x:Type fl:FlyleafHost}}" x:Shared="False">
+                <Setter Property="Width" Value="200"/>
+                <Setter Property="Height" Value="120"/>
+                <Setter Property="AttachedDragMove" Value="Surface"/>
+                
+                <Setter Property="Content">
+                    <Setter.Value>
+                        <Grid>
+                            <!-- Overlay Content Here -->
+                            <Viewbox>
+                                <TextBlock Text="Hello Flyleaf Overlay!" Foreground="DarkRed"/>
+                            </Viewbox>
+                        </Grid>
+                    </Setter.Value>
+                </Setter>
+                
+                <!--Must be after Content-->
+                <Setter Property="DetachedContent">
+                    <Setter.Value>
+                        <Grid>
+                            <!-- Detached Content Here -->
+                            <Viewbox>
+                                <TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed"/>
+                            </Viewbox>
+                        </Grid>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Grid.Resources>
 
-	<fl:FlyleafHost Player="{Binding Player}"/>
+    <fl:FlyleafHost Player="{Binding Player}"/>
 </Grid>
 ```
 
@@ -139,17 +141,17 @@ For all the below examples you will need to add this namespace to your xaml:-
 
 ```xml
 <Window ...
-	>
-	
+    >
+    
 <Window.Resources>
-	<<!--Creating a new Instace of OverlayWindow-->
-	<local:OverlayWindow x:Key="OverlayWindow"/>
+    <<!--Creating a new Instace of OverlayWindow-->
+    <local:OverlayWindow x:Key="OverlayWindow"/>
 </Window.Resources>
 
 
 <Grid>
-	<!--Providing the Overlay Window to FlyleafHost-->
-	<fl:FlyleafHost Player="{Binding Player}" Overlay="{StaticResource OverlayWindow}"/>
+    <!--Providing the Overlay Window to FlyleafHost-->
+    <fl:FlyleafHost Player="{Binding Player}" Overlay="{StaticResource OverlayWindow}"/>
 </Grid>
 ```
 
@@ -162,33 +164,33 @@ using FlyleafLib.MediaPlayer;
 
 public partial class MainWindow : Window
 {
-	// Creates the Surface and assign this Window as the Overlay
-	public FlyleafHost FlyleafHost { get; set; } = new FlyleafHost();
-	
-	// We pass a new Player to FlyleafHost
-	public Player Player { get; set; } = new Player();
+    // Creates the Surface and assign this Window as the Overlay
+    public FlyleafHost FlyleafHost { get; set; } = new FlyleafHost();
+    
+    // We pass a new Player to FlyleafHost
+    public Player Player { get; set; } = new Player();
 
-	public MainWindow()
-	{
-		FlyleafHost = new FlyleafHost(this)
-		{
-			KeyBindings = AvailableWindows.Both,
-			DetachedResize = AvailableWindows.Both,
-			IsAttached = false,
+    public MainWindow()
+    {
+        FlyleafHost = new FlyleafHost(this)
+        {
+            KeyBindings = AvailableWindows.Both,
+            DetachedResize = AvailableWindows.Both,
+            IsAttached = false,
 
-			Player = Player
-		};
+            Player = Player
+        };
 
-		InitializeComponent();
+        InitializeComponent();
 
-		DataContext = this;
-	}
+        DataContext = this;
+    }
 }
 ```
 
 
-WinForms
---------
+[WinForms](https://github.com/SuRGeoNix/Flyleaf/blob/master/FlyleafLib/Controls/WinForms/FlyleafHost.cs)
+---
 
 You just need to add FlyleafHost Control from your toolbox and after creating your own FlyleafLib.MediaPlayer.Player you will need to pass the Control to it.
 
