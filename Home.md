@@ -4,20 +4,20 @@
 
 * [Development Requirements](#Development-Requirements)
 * [Quick Player Setup (WPF)](#QPSWPF)
-* [Quick Player Setup (WinForms)](#WPSWF)
+* [Quick Player Setup (WinForms)](#QPSWF)
 
 <br/>
 
 ## Development Requirements
 
-Flyleaf's solution is developed on **Visual Studio 2022** with **.NET 6** and it supports / requires **.NET 4.72/5/6 SDKs**.
+Flyleaf's solution is developed on **Visual Studio 2022** with **.NET 7** and it supports / requires **.NET 4.72/6/7 SDKs**.
 
 Flyleaf's main NuGet package is [FlyleafLib](https://www.nuget.org/packages/FlyleafLib). If you use WPF you might want to have look on [FlyleafME](https://www.nuget.org/packages/FlyleafLib.Controls.WPF), an existing media element control based on FlyleafLib which can be customized to your needs and save you from coding a control from scratch.
 
 For .NET 5+ you will need to ensure that your projects is targeting windows desktop frameworks, e.g. :-
 
 ```xml
-<TargetFramework>net6.0-windows</TargetFramework>
+<TargetFramework>net7.0-windows</TargetFramework>
 ```
 
 Video Acceleration, Decoding & Rendering is based on Direct3D 11 through [Vortice](https://github.com/amerkoleci/Vortice.Windows) bindings and even if it supports older Direct3D features, it might not properly work on old systems. For Windows 7, you might require to install the [KB36805](https://www.microsoft.com/en-us/download/details.aspx?id=36805) windows update and ensure you have the latest GPU drivers as well.
