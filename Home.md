@@ -3,8 +3,8 @@
 <br/>
 
 * [Development Requirements](#Development-Requirements)
-* [Quick Player Setup (WPF)](#QPSWPF)
-* [Quick Player Setup (WinForms)](#QPSWF)
+* [Quick Player Setup (WPF)](#quick-player-setup-wpf)
+* [Quick Player Setup (WinForms)](#quick-player-setup-winforms)
 
 <br/>
 
@@ -32,7 +32,7 @@ Even if FlyleafLib uses FFmpeg.Autogen v4 package, it supports and you could upg
 
 <br/>
 
-## <a id="QPSWPF">Quick Player Setup (WPF)</a>
+## Quick Player Setup (WPF)
 
 * *Install-Package FlyleafLib*
 
@@ -135,7 +135,7 @@ namespace FlyleafSample
 
 <br/>
 
-## <a id="QPSWF">Quick Player Setup (WinForms)</a>
+## Quick Player Setup (WinForms)
 
 * *Install-Package FlyleafLib*
 * *Add FlyleafHost from your toolbox to the Form*
