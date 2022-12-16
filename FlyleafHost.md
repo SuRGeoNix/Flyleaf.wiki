@@ -30,9 +30,16 @@ All the features can be assigned on surface, overlay or both windows. In additio
 For all the below examples you will need to add this namespace to your xaml:-
 * *xmlns:fl="clr-namespace:FlyleafLib.Controls.WPF;assembly=FlyleafLib"*
 
-<sub>For more examples check WpfFlyleafHost project under Tests in the solution.</sub>
+<sub>For more examples check WpfFlyleafHost project under Tests within the solution.</sub>
 
-1) **Hosted with direct Content**
+> FlyleafHost Implementation Notes<br/>
+> - By adding a FlyleafHost in your XAML it will create a WPF Control and it will also create a Surface Window for rendering (as WPF control does not have a separate handle and cannot be used directly for rendering with DirectX). Additionally, if you want to have overlay content above the Surface Window it will create also an Overlay Window. Those Windows by default will be attached to the FlyleafHost Control and will be following its location and size.
+
+> DataContext Notes<br/>
+> * By default, the DataContext of the Overlay Window will be set to FlyleafHost control (so you can access the dependency properties as it is not possible to use RelativeSource in the Binding -it will not be in the same visual tree)
+> * Your DataContext that FlyleafHost inherits will be synchronized and can be used through the HostDataContext dependency property e.g. "\{Binding HostDataContext.MainVMPropertyHere\}"
+
+1) **Hosted with direct Detached and Overlay Content**
 
 ```xml
 <fl:FlyleafHost Width="200" Height="120" Player="{Binding Player}">
@@ -54,7 +61,7 @@ For all the below examples you will need to add this namespace to your xaml:-
 </fl:FlyleafHost>
 ```
 
-2) **Hosted with Style Template (possible binding failures until transfer to overlay)**
+2) **Hosted with Style Template (OverlayTemplate will be transfered to the Overlay Window)**
 
 ```xml
 <Grid>
@@ -64,27 +71,19 @@ For all the below examples you will need to add this namespace to your xaml:-
                 <Setter Property="Width" Value="200"/>
                 <Setter Property="Height" Value="120"/>
                 <Setter Property="AttachedDragMove" Value="Surface"/>
-                <Setter Property="Template">
+				<Setter Property="DetachedContent">
+					<Setter.Value>
+						<Viewbox>
+							<TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed"/>
+						</Viewbox>
+					</Setter.Value>
+				</Setter>
+                <Setter Property="OverlayTemplate">
                     <Setter.Value>
-                        <ControlTemplate TargetType="{x:Type fl:FlyleafHost}">
-                            <Grid>
-                                
-                                <!-- Detached Content Here -->
-                                <Viewbox>
-                                    <TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed"/>
-                                </Viewbox>
-                                
-                                <Grid x:Name="PART_OverlayContent">
-                                    <!--Required Grid Here-->
-                                    <Grid>
-                                        <!-- Overlay Content Here -->
-                                        <Viewbox>
-                                            <TextBlock Text="Hello Flyleaf Overlay!" Foreground="DarkRed"/>
-                                        </Viewbox>
-                                    </Grid>
-                                </Grid>
-                                
-                            </Grid>
+                        <ControlTemplate>
+                            <Viewbox>
+								<TextBlock Text="Hello Flyleaf Overlay!" Foreground="DarkRed"/>
+							</Viewbox>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -96,48 +95,7 @@ For all the below examples you will need to add this namespace to your xaml:-
 </Grid>
 ```
 
-3) **Hosted with Style Content (x:Shared="False" when used for multiple hosts, has design mode issues)**
-
-```xml
-<Grid>
-    <Grid.Resources>
-        <ResourceDictionary>
-            <Style TargetType="{x:Type fl:FlyleafHost}" BasedOn="{StaticResource {x:Type fl:FlyleafHost}}" x:Shared="False">
-                <Setter Property="Width" Value="200"/>
-                <Setter Property="Height" Value="120"/>
-                <Setter Property="AttachedDragMove" Value="Surface"/>
-                
-                <Setter Property="Content">
-                    <Setter.Value>
-                        <Grid>
-                            <!-- Overlay Content Here -->
-                            <Viewbox>
-                                <TextBlock Text="Hello Flyleaf Overlay!" Foreground="DarkRed"/>
-                            </Viewbox>
-                        </Grid>
-                    </Setter.Value>
-                </Setter>
-                
-                <!--Must be after Content-->
-                <Setter Property="DetachedContent">
-                    <Setter.Value>
-                        <Grid>
-                            <!-- Detached Content Here -->
-                            <Viewbox>
-                                <TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed"/>
-                            </Viewbox>
-                        </Grid>
-                    </Setter.Value>
-                </Setter>
-            </Style>
-        </ResourceDictionary>
-    </Grid.Resources>
-
-    <fl:FlyleafHost Player="{Binding Player}"/>
-</Grid>
-```
-
-4) **Hosted with Custom Overlay Window (will not work in design mode)**
+3) **Hosted with Custom Overlay Window (will not work in design mode)**
 
 ```xml
 <Window ...
@@ -155,7 +113,7 @@ For all the below examples you will need to add this namespace to your xaml:-
 </Grid>
 ```
 
-5) **Stand Alone Overlay Window**
+4) **Stand Alone Overlay Window**
 
 ```csharp
 // Ensure Engine.Start() at App.OnStartup()
