@@ -71,19 +71,19 @@ For all the below examples you will need to add this namespace to your xaml:-
                 <Setter Property="Width" Value="200"/>
                 <Setter Property="Height" Value="120"/>
                 <Setter Property="AttachedDragMove" Value="Surface"/>
-				<Setter Property="DetachedContent">
-					<Setter.Value>
-						<Viewbox>
-							<TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed"/>
-						</Viewbox>
-					</Setter.Value>
-				</Setter>
+                <Setter Property="DetachedContent">
+                    <Setter.Value>
+                        <Viewbox>
+                            <TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed"/>
+                        </Viewbox>
+                    </Setter.Value>
+                </Setter>
                 <Setter Property="OverlayTemplate">
                     <Setter.Value>
                         <ControlTemplate>
                             <Viewbox>
-								<TextBlock Text="Hello Flyleaf Overlay!" Foreground="DarkRed"/>
-							</Viewbox>
+                                <TextBlock Text="Hello Flyleaf Overlay!" Foreground="DarkRed"/>
+                            </Viewbox>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
