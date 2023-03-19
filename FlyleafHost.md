@@ -123,7 +123,7 @@ using FlyleafLib.MediaPlayer;
 public partial class MainWindow : Window
 {
     // Creates the Surface and assign this Window as the Overlay
-    public FlyleafHost FlyleafHost { get; set; } = new FlyleafHost();
+    public FlyleafHost FlyleafHost { get; set; }
     
     // We pass a new Player to FlyleafHost
     public Player Player { get; set; } = new Player();
