@@ -54,7 +54,6 @@ namespace FlyleafSample
             {
                 FFmpegPath          = @"C:\Flyleaf\FFmpeg",
                 FFmpegDevices       = false,    // Prevents loading avdevice/avfilter dll files. Enable it only if you plan to use dshow/gdigrab etc.
-                HighPerformaceTimers= false,    // Forces TimeBeginPeriod(1) always active (Use this for multiple players)
 
                 #if RELEASE
                 FFmpegLogLevel      = FFmpegLogLevel.Quiet,
@@ -156,7 +155,6 @@ namespace FlyleafSample
             {
                 FFmpegPath          = @"C:\Flyleaf\FFmpeg",
                 FFmpegDevices       = false,    // Prevents loading avdevice/avfilter dll files. Enable it only if you plan to use dshow/gdigrab etc.
-                HighPerformaceTimers= false,    // Forces TimeBeginPeriod(1) always active (Use this for multiple players)
 
                 #if RELEASE
                 FFmpegLogLevel      = FFmpegLogLevel.Quiet,

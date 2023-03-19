@@ -13,7 +13,6 @@
 ### FFmpegPath
 ### FFmpegDevices
 ### FFmpegLogLevel
-### HighPerformaceTimers
 ### Loaded
 ### LoadedPath
 ### LogOutput
