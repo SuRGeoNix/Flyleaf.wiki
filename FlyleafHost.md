@@ -1,8 +1,16 @@
-**FlyleafHost** has been designed to host a DPI aware D3D rendering surface for Flyleaf Player within a WinForms or WPF application with an optional transparent overlay.
+**FlyleafHost** has been designed to host a DPI aware D3D rendering surface for Flyleaf Player within WinUI 3, WinForms or WPF application with an optional transparent overlay. Its purpose is to provide an embedded functionality and solve issues like airspace for WPF.
 
-A D3D rendering surface requires a separate handle which cannot be used in parallel with user's controls / drawing. In Winforms every Control has a different handle which make it easier to incorporate with the rest controls. Contrary, in WPF the Controls does not have handles (only the windows) and a custom implementation with a follower Window to a hosted control is required. As the user cannot use the same surface to draw other controls an additional (owned by surface) overlay is required to accomplish this. Both the surface and overlay are transparent, borderless and non-styled windows and custom resize, move, minimize, maximize, close implementations should be in place.
+In WinUI 3 it is possible to provide a swap chain for compisition to the WinUI SwapChainPanel directly. This allows the application to use FlyleafHost as a normal control.
+
+This is not possible for WinForms and WPF. A D3D rendering surface requires a separate handle which cannot be used in parallel with user's controls / drawing.
+
+In Winforms every Control has a different handle which make it easier to incorporate with the rest controls. However, true transparency is not supported in WinForms.
+
+In WPF, controls does not have handles (only the windows) and a custom implementation with a follower Window to a hosted control is required. As the user cannot use the same surface to draw other controls an additional (owned by surface) overlay is required to accomplish this. Both the surface and overlay are transparent, borderless and non-styled windows and custom resize, move, minimize, maximize, close implementations should be in place.
 
 Currently supported features by FlyleafHost (incorporate with Player / Renderer) :-
+
+<sub>Currently for WPF and Partially for WinForms/WinUI</sub>
 
 <i><b>
 
@@ -22,7 +30,32 @@ Currently supported features by FlyleafHost (incorporate with Player / Renderer)
 
 All the features can be assigned on surface, overlay or both windows. In addition to the mouse bindings, Player already supports key bindings with the embedded functions or you can assign your own custom actions.
 
-<i>NOTE: FlyeafHost is included in the main FlyleafLib package and no additional packages are required.</i>
+<i>NOTE: For WPF and WinForms, FlyeafHost is included in the main FlyleafLib package and no additional packages are required.</i>
+
+[WinUI](https://github.com/SuRGeoNix/Flyleaf/blob/master/FlyleafLib.Controls.WinUI/FlyleafHost.cs)
+---
+
+
+* Required namespace *xmlns:fl="using:FlyleafLib.Controls.WinUI"*
+
+```xml
+<fl:FlyleafHost Player="{Binding Player}">
+    <TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="50"/>
+</fl:FlyleafHost>
+```
+
+To use the FullScreen implementation you need to include also the FullScreenContainer: -
+
+```xml
+<fl:FullScreenContainer x:Name="FSC">
+  <fl:FlyleafHost Player="{Binding Player}">
+      <TextBlock Text="Hello Flyleaf Host!" Foreground="DarkRed" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="50"/>
+  </fl:FlyleafHost>
+</fl:FullScreenContainer>
+```
+
+WinUI and SwapChainPanel still have issues for example with Key Events and Focus. You can check the samples for possible workarounds.
+
 
 [WPF](https://github.com/SuRGeoNix/Flyleaf/blob/master/FlyleafLib/Controls/WPF/FlyleafHost.cs)
 ---
