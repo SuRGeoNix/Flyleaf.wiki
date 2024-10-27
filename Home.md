@@ -11,27 +11,24 @@
 
 ## Development Requirements
 
-Flyleaf's solution is developed on **Visual Studio 2022** with **.NET 7** and it supports / requires **.NET 4.72/6/7 SDKs**.
+Flyleaf's solution is developed on **Visual Studio 2022** with **.NET 8** and it supports / requires **.NET 8 SDK**.
 
 Flyleaf's main NuGet package is [FlyleafLib](https://www.nuget.org/packages/FlyleafLib). For WinUI you will need [FlyleafLib.Controls.WinUI](https://www.nuget.org/packages/FlyleafLib.Controls.WinUI) NuGet package. If you use WPF you might want to have look on [FlyleafME](https://www.nuget.org/packages/FlyleafLib.Controls.WPF), an existing media element control based on FlyleafLib which can be customized to your needs and save you from coding a control from scratch.
 
-For .NET 5+ you will need to ensure that your projects is targeting windows desktop frameworks, e.g. :-
+You will need to ensure that your projects are targeting windows desktop frameworks, e.g. :-
 
 ```xml
-<TargetFramework>net7.0-windows</TargetFramework>
+<TargetFramework>net8.0-windows</TargetFramework>
 ```
 
 Video Acceleration, Decoding & Rendering is based on Direct3D 11 through [Vortice](https://github.com/amerkoleci/Vortice.Windows) bindings and even if it supports older Direct3D features, it might not properly work on old systems. For Windows 7, you might require to install the [KB36805](https://www.microsoft.com/en-us/download/details.aspx?id=36805) windows update and ensure you have the latest GPU drivers as well.
 
-Flyleaf is based on [FFmpeg](http://ffmpeg.org) media framework for demuxing and decoding through [FFmpeg.AutoGen](https://github.com/Ruslan-B/FFmpeg.AutoGen) **v4** bindings so you will need to make sure that you properly link FFmpeg's shared libraries through the Flyleaf's Engine configuration.
-
-Even if FlyleafLib uses FFmpeg.Autogen v5 package, it supports and you could upgrade your application to use **v6** and link FFmpeg's v6 shared libraries respectively.
+Flyleaf is based on [FFmpeg](http://ffmpeg.org) media framework for demuxing and decoding through [Flyleaf.FFmpeg.Bindings](https://github.com/SuRGeoNix/Flyleaf.FFmpeg.Generator) so you will need to make sure that you properly link FFmpeg's shared libraries through the Flyleaf's Engine configuration.
 
 **NOTE 1:** FFmpeg libraries platform **(x86/x64)** must match with your applications platform<br/>
-**NOTE 2:** Don't update FlyleafLib's FFmpeg.Autogen package to v6 directly it will not work<br/>
-**NOTE 3:** It is highly recommended to use Flyeaf's FFmpeg shared libraries as they are (avformat-5X.dll) patched and compiled (x64) with [FFmpeg-Builds docker](https://github.com/BtbN/FFmpeg-Builds) for a critical [HLS issue](https://patchwork.ffmpeg.org/project/ffmpeg/list/?series=1018)).
+**NOTE 2:** It is highly recommended to use Flyeaf's FFmpeg shared libraries as they are patched and compiled (x64) with [FFmpeg-Builds docker](https://github.com/BtbN/FFmpeg-Builds) for a critical [HLS issue](https://patchwork.ffmpeg.org/project/ffmpeg/list/?series=1018)).<br/>
+**NOTE 3:** Mingw has currently an issue for creating FFmpeg shared libraries that could cause a crash during thread naming (see https://github.com/BtbN/FFmpeg-Builds/issues/412)
 
-<br/>
 
 ## Quick Player Setup (WinUI 3)
 
