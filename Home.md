@@ -58,7 +58,7 @@ public partial class App : Application
             LogLevel            = LogLevel.Quiet,
 
             #else
-            FFmpegLogLevel      = FFmpegLogLevel.Warning,
+            FFmpegLogLevel      = Flyleaf.FFmpeg.LogLevel.Warn,
             LogLevel            = LogLevel.Debug,
             LogOutput           = ":debug",
             //LogOutput         = ":console",
@@ -169,7 +169,7 @@ namespace FlyleafSample
                 LogLevel            = LogLevel.Quiet,
 
                 #else
-                FFmpegLogLevel      = FFmpegLogLevel.Warning,
+                FFmpegLogLevel      = Flyleaf.FFmpeg.LogLevel.Warn,
                 LogLevel            = LogLevel.Debug,
                 LogOutput           = ":debug",
                 //LogOutput         = ":console",
@@ -270,7 +270,7 @@ namespace FlyleafSample
                 LogLevel            = LogLevel.Quiet,
 
                 #else
-                FFmpegLogLevel      = FFmpegLogLevel.Warning,
+                FFmpegLogLevel      = Flyleaf.FFmpeg.LogLevel.Warn,
                 LogLevel            = LogLevel.Debug,
                 LogOutput           = ":debug",
                 //LogOutput         = ":console",
