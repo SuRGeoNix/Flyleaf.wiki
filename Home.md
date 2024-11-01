@@ -54,7 +54,7 @@ public partial class App : Application
             FFmpegDevices       = false,    // Prevents loading avdevice/avfilter dll files. Enable it only if you plan to use dshow/gdigrab etc.
 
             #if RELEASE
-            FFmpegLogLevel      = FFmpegLogLevel.Quiet,
+            FFmpegLogLevel      = Flyleaf.FFmpeg.LogLevel.Quiet,
             LogLevel            = LogLevel.Quiet,
 
             #else
@@ -165,7 +165,7 @@ namespace FlyleafSample
                 FFmpegDevices       = false,    // Prevents loading avdevice/avfilter dll files. Enable it only if you plan to use dshow/gdigrab etc.
 
                 #if RELEASE
-                FFmpegLogLevel      = FFmpegLogLevel.Quiet,
+                FFmpegLogLevel      = Flyleaf.FFmpeg.LogLevel.Quiet,
                 LogLevel            = LogLevel.Quiet,
 
                 #else
@@ -266,7 +266,7 @@ namespace FlyleafSample
                 FFmpegDevices       = false,    // Prevents loading avdevice/avfilter dll files. Enable it only if you plan to use dshow/gdigrab etc.
 
                 #if RELEASE
-                FFmpegLogLevel      = FFmpegLogLevel.Quiet,
+                FFmpegLogLevel      = Flyleaf.FFmpeg.LogLevel.Quiet,
                 LogLevel            = LogLevel.Quiet,
 
                 #else
