@@ -11,14 +11,14 @@
 
 ## Development Requirements
 
-Flyleaf's solution is developed on **Visual Studio 2022** with **.NET 8** and it supports / requires **.NET 8 SDK**.
+Flyleaf's solution is developed on **Visual Studio 2022** and it supports / requires **.NET 8/10 SDK**.
 
 Flyleaf's main NuGet package is [FlyleafLib](https://www.nuget.org/packages/FlyleafLib). For WinUI you will need [FlyleafLib.Controls.WinUI](https://www.nuget.org/packages/FlyleafLib.Controls.WinUI) NuGet package. If you use WPF you might want to have look on [FlyleafME](https://www.nuget.org/packages/FlyleafLib.Controls.WPF), an existing media element control based on FlyleafLib which can be customized to your needs and save you from coding a control from scratch.
 
 You will need to ensure that your projects are targeting windows desktop frameworks, e.g. :-
 
 ```xml
-<TargetFramework>net8.0-windows</TargetFramework>
+<TargetFramework>net10.0-windows</TargetFramework>
 ```
 
 Video Acceleration, Decoding & Rendering is based on Direct3D 11 through [Vortice](https://github.com/amerkoleci/Vortice.Windows) bindings and even if it supports older Direct3D features, it might not properly work on old systems. For Windows 7, you might require to install the [KB36805](https://www.microsoft.com/en-us/download/details.aspx?id=36805) windows update and ensure you have the latest GPU drivers as well.
@@ -26,8 +26,8 @@ Video Acceleration, Decoding & Rendering is based on Direct3D 11 through [Vortic
 Flyleaf is based on [FFmpeg](http://ffmpeg.org) media framework for demuxing and decoding through [Flyleaf.FFmpeg.Bindings](https://github.com/SuRGeoNix/Flyleaf.FFmpeg.Generator) so you will need to make sure that you properly link FFmpeg's shared libraries through the Flyleaf's Engine configuration.
 
 **NOTE 1:** FFmpeg libraries platform **(x86/x64)** must match with your applications platform<br/>
-**NOTE 2:** It is highly recommended to use Flyeaf's FFmpeg shared libraries as they are patched and compiled (x64) with [FFmpeg-Builds docker](https://github.com/BtbN/FFmpeg-Builds) for a critical [HLS issue](https://patchwork.ffmpeg.org/project/ffmpeg/list/?series=1018)).<br/>
-**NOTE 3:** Mingw has currently an issue for creating FFmpeg shared libraries that could cause a crash during thread naming (see https://github.com/BtbN/FFmpeg-Builds/issues/412)
+**NOTE 2:** It is highly recommended to use Flyeaf's FFmpeg shared libraries as they are patched and compiled (x64) with [FFmpeg-Builds docker](https://github.com/BtbN/FFmpeg-Builds) for a [.NET issue](https://developercommunity.microsoft.com/t/Proper-handling-of-MS_VC_EXCEPTION-0x40/10961029)).<br/>
+**NOTE 3:** You can update Flyleaf.FFmpeg.Bindings manually at your project if required to support newer FFmpeg versions
 
 
 ## Quick Player Setup (WinUI 3)
@@ -69,7 +69,6 @@ public partial class App : Application
 
             UIRefresh           = false,    // Required for Activity, BufferedDuration, Stats in combination with Config.Player.Stats = true
             UIRefreshInterval   = 250,      // How often (in ms) to notify the UI
-            UICurTimePerSecond  = true,     // Whether to notify UI for CurTime only when it's second changed or by UIRefreshInterval
         });
     }
     protected override void OnLaunched(LaunchActivatedEventArgs args)
@@ -102,7 +101,7 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         Config = new Config();
-        Config.Video.BackgroundColor = System.Windows.Media.Colors.DarkGray;
+        Config.Video.BackColor = System.Windows.Media.Colors.DarkGray;
 
         Player = new Player(Config);
 
@@ -180,7 +179,6 @@ namespace FlyleafSample
 
                 UIRefresh           = false,    // Required for Activity, BufferedDuration, Stats in combination with Config.Player.Stats = true
                 UIRefreshInterval   = 250,      // How often (in ms) to notify the UI
-                UICurTimePerSecond  = true,     // Whether to notify UI for CurTime only when it's second changed or by UIRefreshInterval
             });
         }
     }
@@ -206,7 +204,7 @@ namespace FlyleafSample
         public MainWindow()
         {
             Config = new Config();
-            Config.Video.BackgroundColor = Colors.DarkGray;
+            Config.Video.BackColor = Colors.DarkGray;
 
             Player = new Player(Config);
 
@@ -281,7 +279,6 @@ namespace FlyleafSample
 
                 UIRefresh           = false,    // Required for Activity, BufferedDuration, Stats in combination with Config.Player.Stats = true
                 UIRefreshInterval   = 250,      // How often (in ms) to notify the UI
-                UICurTimePerSecond  = true,     // Whether to notify UI for CurTime only when it's second changed or by UIRefreshInterval
             });
 
             ApplicationConfiguration.Initialize();
@@ -307,7 +304,7 @@ namespace FlyleafSample
         public Form1()
         {
             Config = new Config();
-            Config.Video.BackgroundColor = System.Windows.Media.Colors.DarkGray;
+            Config.Video.BackColor = System.Windows.Media.Colors.DarkGray;
 
             Player = new Player(Config);
 
