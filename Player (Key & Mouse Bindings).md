@@ -71,7 +71,7 @@
 | Copy Image					| Ctrl + C
 | Cut Image						| Ctrl + X
 
-# Slide Show (FlyleafPlayer)
+## Slide Show (FlyleafPlayer)
 
 | <div style="width:200px">Action</div>| <div style="width:200px">Keys</div>|
 | :-------------:               |:-------------:|
